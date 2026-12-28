@@ -153,7 +153,7 @@ bool inline isDateTime(int id, const std::set<int> custom) {
 // See also ECMA Part 1 page 1785 (actual page 1795) section 18.8.31 "numFmts
 // (Number Formats)"
 #define CASEI(c) case c: case (c | 0x20)
-#define CMPLC(j,n) if(x[i+j] | (0x20 == n))
+#define CMPLC(j,n) if((x[i+j] | 0x20) == n)
 inline bool isDateFormat(std::string x) {
   char escaped = 0;
   char bracket = 0;

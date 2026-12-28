@@ -101,6 +101,26 @@ test_that("colors in number formats aren't misinterpreted as dates", {
   )
 })
 
+test_that("only General is exempt from date detection in number formats", {
+  # <numFmts count="5">
+  #   <numFmt numFmtId="164" formatCode="[Green]yyyy-mm-dd"/>
+  #   <numFmt numFmtId="165" formatCode="[$-411]ggge&quot;年&quot;m&quot;月&quot;d&quot;日&quot;;@"/>
+  #   <numFmt numFmtId="166" formatCode="[Green]0"/>
+  #   <numFmt numFmtId="167" formatCode="General &quot;days&quot;"/>
+  #   <numFmt numFmtId="168" formatCode="GeNeRaL;[Red]yyyy-mm-dd"/>
+  # </numFmts>
+  dat <- read_excel(
+    test_sheet("date-formats-with-g-xlsx.xlsx"),
+    col_names = c("green", "era", "green_number", "days", "general")
+  )
+  date <- as.POSIXct("2024-01-01", tz = "UTC")
+  expect_equal(dat$green, date)
+  expect_equal(dat$era, date)
+  expect_equal(dat$green_number, 45292)
+  expect_equal(dat$days, 45292)
+  expect_equal(dat$general, 45292)
+})
+
 # https://github.com/tidyverse/readxl/issues/633
 test_that("Swiss Francs (CHF) aren't misinterpreted as dates", {
   # <numFmts count="2">
